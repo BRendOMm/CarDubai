@@ -1,0 +1,47 @@
+<nav class="bg-gray-800 text-white border-b border-gray-200 fixed top-0 w-full z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+      
+      <!-- Logo -->
+      <div class="flex items-center">
+        <span class="text-xl font-light text-white tracking-wide">Mongkol</span>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-6 items-center text-sm">
+        <a routerLink="/" class="text-white hover:text-white transition">Home</a>
+        <a routerLink="/about" class="text-white hover:text-white transition">About</a>
+        <a routerLink="/contact" class="text-white hover:text-white transition">Contact</a>
+        <a routerLink="/cart">
+          <button class="flex items-center px-3 py-1.5 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M2.25 3h1.386a.75.75 0 01.707.517L5.91 7.5h12.18a.75.75 0 01.728.939l-1.5 6A.75.75 0 0116.594 15H7.406a.75.75 0 01-.728-.561L4.5 4.5H2.25m16.5 13.5a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0zm-10.5 0a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0z" />
+            </svg>
+            Cart (<span class="text-red-500 font-semibold">{{cardList.length}}</span>)
+          </button>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden flex items-center space-x-2">
+        <button routerLink="/cart" class="flex items-center px-2 py-1.5 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M2.25 3h1.386a.75.75 0 01.707.517L5.91 7.5h12.18a.75.75 0 01.728.939l-1.5 6A.75.75 0 0116.594 15H7.406a.75.75 0 01-.728-.561L4.5 4.5H2.25m16.5 13.5a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0zm-10.5 0a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0z" />
+          </svg>
+          Cart (<span class="text-red-500 font-semibold">{{cardList.length}}</span>)
+        </button>
+        <button (click)="toggleMenu()" class="text-gray-600 text-xl focus:outline-none">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div *ngIf="isMenuOpen" class="md:hidden px-4 pb-4 text-sm">
+    <a routerLink="/" class="block py-2 text-gray-600 hover:text-gray-900 transition">Home</a>
+    <a routerLink="/about" class="block py-2 text-gray-600 hover:text-gray-900 transition">About</a>
+    <a routerLink="/contact" class="block py-2 text-gray-600 hover:text-gray-900 transition">Contact</a>
+    <button class="w-full mt-2 px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition">Login</button>
+  </div>
+</nav>

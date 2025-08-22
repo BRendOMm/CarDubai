@@ -1,0 +1,52 @@
+<div class="container mx-auto my-10 px-4 pt-10 max-w-3xl min-h-[80vh]">
+  <!-- Cart Items -->
+  <div class="bg-gray-200 border border-gray-200 rounded-xl shadow-sm p-6">
+    <div class="space-y-6">
+      <!-- Item Loop -->
+      @for(cart of cartList; track cart.id){
+        <div class="grid grid-cols-12 items-center gap-4">
+          <!-- Image + Name -->
+          <div class="col-span-6 flex items-center gap-4">
+            <img src={{cart.imageUrl}} class="w-16 h-16 object-cover rounded-md border border-gray-200" alt="{{cart.name}}">
+            <div>
+              <h3 class="text-base font-medium text-gray-700">{{cart.name}}</h3>
+            </div>
+          </div>
+
+          <!-- Quantity -->
+          <div class="col-span-3 flex items-center justify-center gap-3">
+            <input type="number" value="{{cart.qty}}" (change)="handleQty(cart.id, $event)"
+              class="w-16 border border-gray-300 rounded-md px-2 py-1 text-center text-sm focus:ring-2 focus:ring-gray-400 outline-none" min="1">
+          </div>
+
+          <!-- Price -->
+          <div class="col-span-2 text-center text-sm font-medium text-gray-700">
+            {{cart.price | currency}}
+          </div>
+
+          <!-- Delete -->
+          <div class="col-span-1 text-right">
+            <button class="text-gray-400 hover:text-red-500 transition" (click)="handleDelete(cart.id)">
+              🗑
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+
+    
+
+    <!-- Total -->
+    <div class="mt-6 flex justify-between items-center text-base font-semibold text-gray-800">
+      <p>Total</p>
+      <p>{{totalAmount | currency}}</p>
+    </div>
+
+    <!-- Checkout -->
+    <div class="mt-4">
+      <button class="w-full bg-gray-800 text-white py-3 rounded-md text-base font-medium hover:bg-gray-700 transition">
+       Pay Now
+      </button>
+    </div>
+  </div>
+</div>

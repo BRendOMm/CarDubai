@@ -1,0 +1,59 @@
+<!-- Homepage Slider Section -->
+<div class="relative w-full h-96 bg-gray-200">
+  <div class="absolute inset-0 flex items-center justify-center text-center text-gray-800">
+    <h1 class="text-4xl font-light tracking-wide">Mongkol – Crafted Simplicity</h1>
+  </div>
+</div>
+
+<!-- Product Cards Section -->
+<section class="max-w-screen-xl mx-auto py-12">
+  <h2 class="text-2xl font-light text-center text-gray-600 mb-8">Best Cars of the Week</h2>
+
+  <div class="overflow-x-auto sm:overflow-visible">
+    <div class="flex sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 min-w-[640px] sm:min-w-0 px-4 sm:px-0">
+      <div *ngFor="let product of products">
+        <div class="min-w-[250px] sm:min-w-0 border border-gray-200 rounded-md overflow-hidden hover:shadow-md transition-shadow">
+          <img class="w-full h-48 object-cover" src="{{product.imageUrl}}" alt="{{product.name}}">
+          <div class="p-4">
+            <h3 class="text-base font-medium text-gray-700 truncate">{{product.name}}</h3>
+            <p class="text-sm text-gray-500 mt-1 line-clamp-2">{{product.description}}</p>
+            <div class="mt-4 flex justify-between items-center">
+              <span class="text-lg text-gray-800">${{product.price}}</span>
+              <button 
+                class="px-3 py-1 text-sm bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition"
+                (click)="onAdd(product)">
+                បញ្ជាទិញ
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="max-w-screen-xl mx-auto pb-12">
+  <h2 class="text-2xl font-light text-center text-gray-600 mb-8">20% Discount with motorbike</h2>
+
+  <div class="overflow-x-auto sm:overflow-visible">
+    <div class="flex sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 min-w-[640px] sm:min-w-0 px-4 sm:px-0">
+      <div *ngFor="let product of apiProducts">
+        <!-- Same card layout as above -->
+         <div class="min-w-[250px] sm:min-w-0 border border-gray-200 rounded-md overflow-hidden hover:shadow-md transition-shadow">
+          <img class="w-full h-48 object-cover" src="{{product.imageUrl}}" alt="{{product.name}}">
+          <div class="p-4">
+            <h3 class="text-base font-medium text-gray-700 truncate">{{product.name}}</h3>
+            <p class="text-sm text-gray-500 mt-1 line-clamp-2">{{product.description}}</p>
+            <div class="mt-4 flex justify-between items-center">
+              <span class="text-lg text-gray-800">${{product.price}}</span>
+              <button 
+                class="px-3 py-1 text-sm bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition"
+                (click)="onAdd(product)">
+                បញ្ជាទិញ
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
